@@ -51,7 +51,7 @@ th{color:var(--mute);font-weight:500}
   <div class="seg"><label><input type="radio" name="mode" value="bt" checked>Backtracking</label><label><input type="radio" name="mode" value="fixed">Fixed step</label></div>
   <label for="al">Fixed step α (type a number, press Enter)</label><input id="al" type="number" min="0" step="any">
   <div class="row"><div><label for="mi">Iteration limit</label><input id="mi" type="number" value="1000" min="1"></div><div><label for="tol">Gradient tolerance</label><input id="tol" type="number" value="1e-6" step="any"></div></div>
-  <label for="sp">Run speed</label><select id="sp"><option value="1">1 step/frame</option><option value="3" selected>3 steps/frame</option><option value="10">10 steps/frame</option><option value="50">50 steps/frame</option></select>
+  <label for="sp">Run speed</label><select id="sp"><option value="1">1 step/frame</option><option value="3" selected>3 steps/frame</option><option value="10">10 steps/frame</option><option value="50">50 steps/frame</option><option value="500">500 steps/frame</option><option value="5000">5000 steps/frame</option></select>
   <div class="btns"><button id="bs">Step</button><button id="br" class="p">Run</button><button id="bz">Reset run</button><button id="bc">Clear old runs</button></div>
   <p class="note" id="note"></p>
  </div>
