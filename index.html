@@ -3,43 +3,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gradient Descent Lab</title>
 <style>
-:root{--bg:#eef2f1;--panel:#fff;--ink:#17262e;--mute:#5d6f78;--line:#d3dcdf;--acc:#0b7a75;--bad:#b4234b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef2f1;--panel:#fff;--ink:#17262e;--mute:#5d6f78;--line:#d3dcdf;--acc:#0b7a75;--bad:#b4234b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-size:max(11px,.78vw)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--panel:#16252c;--ink:#e3edf0;--mute:#93a8b1;--line:#2b3f48;--acc:#3dc2b8;--bad:#ff7a98;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1a1f;--panel:#16252c;--ink:#e3edf0;--mute:#93a8b1;--line:#2b3f48;--acc:#3dc2b8;--bad:#ff7a98;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 20px 6px}
-h1{font:600 22px/1.2 Georgia,"Times New Roman",serif;margin:0}
-header p{margin:4px 0 0;color:var(--mute);max-width:70ch}
-.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;padding:12px 20px 24px}
-@media(max-width:860px){.app{grid-template-columns:1fr}}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
-.side{display:flex;flex-direction:column;gap:12px}
-label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
-select,input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:1.2rem 1.35rem .4rem}
+h1{font:600 1.47rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+header p{margin:.27rem 0 0;color:var(--mute)}
+.app{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:.93rem;padding:.8rem 1.35rem 1.6rem;align-items:start}
+@media(max-width:860px){:root{font-size:max(13px,2.4vw)}.app{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:.53rem;padding:.8rem}
+.side{display:flex;flex-direction:column;gap:.8rem}
+label{display:block;font-size:.87rem;color:var(--mute);margin:.53rem 0 .13rem}
+select,input[type=number]{width:100%;padding:.4rem .53rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--ink);font:inherit}
 input[type=range]{width:100%}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.seg label{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 0 0;color:var(--ink);font-size:14px}
-button{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.row{display:flex;gap:.53rem}.row>*{flex:1}
+.seg label{display:inline-flex;align-items:center;gap:.4rem;margin:.27rem .8rem 0 0;color:var(--ink);font-size:.93rem}
+button{padding:.47rem .67rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 button.p{background:var(--acc);border-color:var(--acc);color:#fff}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;font-variant-numeric:tabular-nums}
-.stats div span{display:block;font-size:12px;color:var(--mute)}
-#status{grid-column:1/-1;font-size:13px}
-#main{display:block;width:100%;border:1px solid var(--line);border-radius:6px;cursor:crosshair}
-.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-@media(max-width:700px){.plots{grid-template-columns:1fr}}
-.plots canvas{width:100%;height:190px;display:block}
-h2{font:600 14px/1.3 system-ui,sans-serif;margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.67rem}
+.note{font-size:.87rem;color:var(--mute);margin:.53rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem .67rem;font-variant-numeric:tabular-nums}
+.stats div span{display:block;font-size:.8rem;color:var(--mute)}
+#status{grid-column:1/-1;font-size:.87rem}
+#main{display:block;margin:0 auto;border:1px solid var(--line);border-radius:.4rem;cursor:crosshair}
+.top{display:grid;grid-template-columns:40rem minmax(0,1fr);gap:.8rem;align-items:stretch}
+.rcol{display:flex;flex-direction:column;gap:.8rem;min-width:0}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+.rcol canvas{width:100%;height:11.5rem;display:block}
+h2{font:600 .93rem/1.3 system-ui,sans-serif;margin:0 0 .4rem}
 .wrap{overflow-x:auto}
-table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;width:100%}
-td,th{padding:3px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table{border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums;width:100%}
+td,th{padding:.2rem .53rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:500}
-.run{display:flex;gap:8px;align-items:baseline;font-size:13px;margin:3px 0}
-.sw{width:12px;height:12px;border-radius:50%;flex:none;transform:translateY(1px)}
+.run{display:flex;gap:.53rem;align-items:baseline;font-size:.87rem;margin:.2rem 0}
+.sw{width:.8rem;height:.8rem;border-radius:50%;flex:none;transform:translateY(.07rem)}
 </style></head><body>
 <header><h1>Gradient descent lab</h1>
 <p>This app runs gradient descent, pₙ₊₁ = pₙ − αₙ∇f(pₙ), on seven test functions and draws each path over the level curves of f. <b>To start:</b> pick a function, click the contour plot to choose a starting point, choose backtracking or a fixed step α, and press Run (or Step for one iteration). Earlier runs stay visible, so change one setting at a time and compare. <b>Look for:</b> the largest fixed α that still converges, iterations versus function evaluations, which minimum each start reaches, and runs that stop at a saddle or local minimum where the gradient is small. Backtracking starts each step at α = 1 and halves α until f(p − αg) ≤ f(p) − ¼α‖g‖².</p></header>
@@ -62,11 +63,15 @@ th{color:var(--mute);font-weight:500}
  <div class="box"><h2>Runs</h2><div id="runs"></div></div>
 </div>
 <div>
- <div class="box"><div id="cw"><canvas id="main"></canvas></div>
-  <p class="note">Equal axis scale. Diamonds: minima. Cross: saddle. Open circle: start. Square: last point.</p></div>
- <div class="plots"><div class="box"><h2>f(pₙ) against iteration</h2><canvas id="pf"></canvas></div>
- <div class="box"><h2>Accepted step size αₙ</h2><canvas id="pa"></canvas></div></div>
- <div class="box" style="margin-top:12px"><h2>Last iterations of the current run (check these by hand)</h2><div class="wrap"><table id="tb"></table></div></div>
+ <div class="top">
+  <div class="box"><div id="cw"><canvas id="main"></canvas></div>
+   <p class="note">Equal axis scale. Diamonds: minima. Cross: saddle. Open circle: start. Square: last point.</p></div>
+  <div class="rcol">
+   <div class="box"><h2>Last iterations of the current run (check these by hand)</h2><div class="wrap"><table id="tb"></table></div></div>
+   <div class="box"><h2>f(pₙ) against iteration</h2><canvas id="pf"></canvas></div>
+   <div class="box"><h2>Accepted step size αₙ</h2><canvas id="pa"></canvas></div>
+  </div>
+ </div>
 </div></div>
 <script>
 const PI=Math.PI,C=Math.cos,S=Math.sin;
@@ -80,13 +85,15 @@ const FN=[
 {n:'7. Saddle: x²−y²',f:(x,y)=>x*x-y*y,g:(x,y)=>[2*x,-2*y],r:[-2,2,-2,2],s:[1,.5],a:.05,m:[[0,0,'s']],note:'Unbounded below. From y₀ ≠ 0 the iterates leave along y; from y₀ = 0 they converge to the saddle. Runs stop at the iteration limit or on divergence.'}];
 const COL=['#0b7a75','#b4234b','#4c5fd5','#c58a00','#2f855a','#8a3ffc'];
 const $=id=>document.getElementById(id);
+const nb=t=>t.replace(/ ([=<>≤≥≈+−×\/]) /g,'\u00A0$1\u00A0');
+const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize),U=()=>rem()/15;
 let fi=0,fn=FN[0],runs=[],run=null,count=0,playing=false,bg=null,dims={};
 const dark=()=>matchMedia('(prefers-color-scheme:dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt=v=>!isFinite(v)?String(v):(Math.abs(v)<1e-3&&v!==0||Math.abs(v)>=1e4)?v.toExponential(3):v.toFixed(4);
 const alpha=()=>+$('al').value;
 $('fn').innerHTML=FN.map((f,i)=>`<option value="${i}">${f.n}</option>`).join('');
-function setFn(i){fi=i;fn=FN[i];$('fn').value=i;$('x0').value=fn.s[0];$('y0').value=fn.s[1];$('al').value=fn.a;$('note').textContent=fn.note;runs=[];run=null;playing=false;$('br').textContent='Run';newRun();layout()}
+function setFn(i){fi=i;fn=FN[i];$('fn').value=i;$('x0').value=fn.s[0];$('y0').value=fn.s[1];$('al').value=fn.a;$('note').textContent=nb(fn.note);runs=[];run=null;playing=false;$('br').textContent='Run';newRun();layout()}
 function newRun(){playing=false;$('br').textContent='Run';if(run&&run.it===0)runs=runs.filter(r=>r!==run);
  const p=[+$('x0').value,+$('y0').value],g=fn.g(...p),mode=document.querySelector('input[name=mode]:checked').value,a=alpha();
  run={c:COL[count++%COL.length],mode,alpha:a,p,pts:[p],fs:[fn.f(...p)],al:[],gs:[Math.hypot(...g)],g,gn:Math.hypot(...g),ev:1,it:0,done:false,msg:'Ready.'};runs.push(run);check(run);ui()}
@@ -106,7 +113,7 @@ function build(){const [xa,xb,ya,yb]=fn.r,N=90,V=new Float64Array((N+1)**2),v=(i
  const o=document.createElement('canvas');o.width=o.height=N+1;const ox=o.getContext('2d'),im=ox.createImageData(N+1,N+1);
  for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const t=Math.min(1,Math.sqrt(Math.max(0,(v(i,j)-lo)/rg))),k=((N-j)*(N+1)+i)*4;for(let c=0;c<3;c++)im.data[k+c]=c0[c]+(c1[c]-c0[c])*t;im.data[k+3]=255}
  ox.putImageData(im,0,0);const {W,H,dpr}=dims;bg=document.createElement('canvas');bg.width=W*dpr;bg.height=H*dpr;const b=bg.getContext('2d');
- b.imageSmoothingEnabled=true;b.drawImage(o,0,0,N+1,N+1,0,0,W*dpr,H*dpr);b.strokeStyle=d?'rgba(200,230,235,.35)':'rgba(23,38,46,.35)';b.lineWidth=dpr;b.beginPath();
+ b.imageSmoothingEnabled=true;b.drawImage(o,0,0,N+1,N+1,0,0,W*dpr,H*dpr);b.strokeStyle=d?'rgba(200,230,235,.35)':'rgba(23,38,46,.35)';b.lineWidth=dpr*U();b.beginPath();
  const P=(i,j)=>[i/N*W*dpr,(1-j/N)*H*dpr];
  for(let k=1;k<=16;k++){const L=lo+rg*(k/16)**2;
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=v(i,j),bb=v(i+1,j),c=v(i+1,j+1),dd=v(i,j+1),pt=[];
@@ -114,26 +121,26 @@ function build(){const [xa,xb,ya,yb]=fn.r,N=90,V=new Float64Array((N+1)**2),v=(i
    e(a,bb,[i,j],[i+1,j]);e(bb,c,[i+1,j],[i+1,j+1]);e(dd,c,[i,j+1],[i+1,j+1]);e(a,dd,[i,j],[i,j+1]);
    for(let m=0;m+1<pt.length;m+=2){b.moveTo(...pt[m]);b.lineTo(...pt[m+1])}}}
  b.stroke()}
-function layout(){const cw=$('cw').clientWidth,[xa,xb,ya,yb]=fn.r,asp=(yb-ya)/(xb-xa),W=Math.min(cw,560/asp),H=W*asp,dpr=devicePixelRatio||1,cv=$('main');
+function layout(){const cw=$('cw').clientWidth,[xa,xb,ya,yb]=fn.r,asp=(yb-ya)/(xb-xa),W=cw/Math.max(1,asp),H=W*asp,dpr=devicePixelRatio||1,cv=$('main');
  cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;dims={W,H,dpr};build();draw();ui()}
 const mapX=x=>(x-fn.r[0])/(fn.r[1]-fn.r[0])*dims.W,mapY=y=>dims.H-(y-fn.r[2])/(fn.r[3]-fn.r[2])*dims.H;
-function draw(){const cv=$('main'),c=cv.getContext('2d'),{W,H,dpr}=dims;c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+function draw(){const cv=$('main'),c=cv.getContext('2d'),{W,H,dpr}=dims,u=U();c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);c.setTransform(dpr,0,0,dpr,0,0);
  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
- for(const [x,y,t] of fn.m){const X=mapX(x),Y=mapY(y);c.strokeStyle=c.fillStyle=t==='m'?'#e07a00':'#d0267d';c.lineWidth=2;c.beginPath();
-  if(t==='m'){c.moveTo(X,Y-7);c.lineTo(X+6,Y);c.lineTo(X,Y+7);c.lineTo(X-6,Y);c.closePath();c.fill()}else{c.moveTo(X-6,Y-6);c.lineTo(X+6,Y+6);c.moveTo(X+6,Y-6);c.lineTo(X-6,Y+6);c.stroke()}}
- for(const r of runs){const cur=r===run;c.globalAlpha=cur?1:.55;c.strokeStyle=c.fillStyle=r.c;c.lineWidth=cur?2:1.4;c.beginPath();r.pts.forEach((p,i)=>i?c.lineTo(mapX(p[0]),mapY(p[1])):c.moveTo(mapX(p[0]),mapY(p[1])));c.stroke();
-  if(r.pts.length<120)for(const p of r.pts){c.beginPath();c.arc(mapX(p[0]),mapY(p[1]),2,0,7);c.fill()}
-  const s=r.pts[0],e=r.pts[r.pts.length-1];c.beginPath();c.arc(mapX(s[0]),mapY(s[1]),5,0,7);c.fillStyle=css('--panel');c.fill();c.stroke();c.fillStyle=r.c;c.fillRect(mapX(e[0])-4,mapY(e[1])-4,8,8)}
+ for(const [x,y,t] of fn.m){const X=mapX(x),Y=mapY(y);c.strokeStyle=c.fillStyle=t==='m'?'#e07a00':'#d0267d';c.lineWidth=2*u;c.beginPath();
+  if(t==='m'){c.moveTo(X,Y-7*u);c.lineTo(X+6*u,Y);c.lineTo(X,Y+7*u);c.lineTo(X-6*u,Y);c.closePath();c.fill()}else{c.moveTo(X-6*u,Y-6*u);c.lineTo(X+6*u,Y+6*u);c.moveTo(X+6*u,Y-6*u);c.lineTo(X-6*u,Y+6*u);c.stroke()}}
+ for(const r of runs){const cur=r===run;c.globalAlpha=cur?1:.55;c.strokeStyle=c.fillStyle=r.c;c.lineWidth=(cur?2:1.4)*u;c.beginPath();r.pts.forEach((p,i)=>i?c.lineTo(mapX(p[0]),mapY(p[1])):c.moveTo(mapX(p[0]),mapY(p[1])));c.stroke();
+  if(r.pts.length<120)for(const p of r.pts){c.beginPath();c.arc(mapX(p[0]),mapY(p[1]),2*u,0,7);c.fill()}
+  const s=r.pts[0],e=r.pts[r.pts.length-1];c.beginPath();c.arc(mapX(s[0]),mapY(s[1]),5*u,0,7);c.fillStyle=css('--panel');c.fill();c.stroke();c.fillStyle=r.c;c.fillRect(mapX(e[0])-4*u,mapY(e[1])-4*u,8*u,8*u)}
  c.restore();c.globalAlpha=1;plot($('pf'),r=>r.fs,0,true);plot($('pa'),r=>r.al,1,true)}
-function plot(cv,get,off,logOK){const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr}
- const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const L=46,B=20,T=8,R=8,all=runs.flatMap(get).filter(isFinite);if(!all.length)return;
+function plot(cv,get,off,logOK){const dpr=devicePixelRatio||1,u=U(),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const L=46*u,B=20*u,T=8*u,R=8*u,all=runs.flatMap(get).filter(isFinite);if(!all.length)return;
  const lg=logOK&&all.every(v=>v>0),tr=v=>lg?Math.log10(Math.max(v,1e-18)):v,vs=all.map(tr);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1e-9){lo-=.5;hi+=.5}
  const n=Math.max(2,...runs.map(r=>get(r).length+off));const X=i=>L+(i-off)/(n-1-off||1)*(w-L-R),Y=v=>T+(1-(tr(v)-lo)/(hi-lo))*(h-T-B);
- c.strokeStyle=css('--line');c.fillStyle=css('--mute');c.font='11px system-ui';c.beginPath();c.moveTo(L,T);c.lineTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
+ c.strokeStyle=css('--line');c.fillStyle=css('--mute');c.font=11*u+'px system-ui';c.beginPath();c.moveTo(L,T);c.lineTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
  const lab=t=>{const v=lg?Math.pow(10,t):t;return Math.abs(v)<.01||Math.abs(v)>=1e4?v.toExponential(0):+v.toPrecision(2)};
- c.textAlign='right';c.fillText(lab(hi),L-4,T+8);c.fillText(lab(lo),L-4,h-B);c.textAlign='center';c.fillText(off,L,h-5);c.fillText(n-1,w-R-6,h-5);c.textAlign='left';c.fillText(lg?'log scale':'linear',L+6,T+9);
- for(const r of runs){const d=get(r);c.strokeStyle=r.c;c.globalAlpha=r===run?1:.55;c.lineWidth=r===run?1.8:1.2;c.beginPath();d.forEach((v,i)=>{if(!isFinite(v))return;const x=X(i+off),y=Y(v);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}c.globalAlpha=1}
-function ui(){const r=run;if(!r)return;$('sf').textContent=fmt(r.fs.at(-1));$('sg').textContent=fmt(r.gn);$('si').textContent=r.it;$('se').textContent=r.ev;$('status').textContent=r.msg;$('status').style.color=/Diverged|failed/.test(r.msg)?css('--bad'):css('--ink');
+ c.textAlign='right';c.fillText(lab(hi),L-4*u,T+8*u);c.fillText(lab(lo),L-4*u,h-B);c.textAlign='center';c.fillText(off,L,h-5*u);c.fillText(n-1,w-R-6*u,h-5*u);c.textAlign='right';c.fillText(lg?'log scale':'linear',w-R-4*u,T+9*u);
+ for(const r of runs){const d=get(r);c.strokeStyle=r.c;c.globalAlpha=r===run?1:.55;c.lineWidth=(r===run?1.8:1.2)*u;c.beginPath();d.forEach((v,i)=>{if(!isFinite(v))return;const x=X(i+off),y=Y(v);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}c.globalAlpha=1}
+function ui(){const r=run;if(!r)return;$('sf').textContent=fmt(r.fs.at(-1));$('sg').textContent=fmt(r.gn);$('si').textContent=r.it;$('se').textContent=r.ev;$('status').textContent=nb(r.msg);$('status').style.color=/Diverged|failed/.test(r.msg)?css('--bad'):css('--ink');
  $('runs').innerHTML=runs.slice(-8).map((q,i)=>`<div class="run"><span class="sw" style="background:${q.c}"></span><span>${q.mode==='bt'?'backtracking':'fixed α='+(+q.alpha.toPrecision(3))} · start (${+q.pts[0][0].toPrecision(3)}, ${+q.pts[0][1].toPrecision(3)}) · ${q.it} it · ${q.ev} evals${q===run?' (current)':''}</span></div>`).join('');
  const rows=[];for(let i=Math.max(0,r.it-5);i<=r.it;i++)rows.push(`<tr><td>${i}</td><td>${fmt(r.pts[i][0])}</td><td>${fmt(r.pts[i][1])}</td><td>${fmt(r.fs[i])}</td><td>${fmt(r.gs[i])}</td><td>${i<r.it?fmt(r.al[i]):'—'}</td></tr>`);
  $('tb').innerHTML='<tr><th>n</th><th>xₙ</th><th>yₙ</th><th>f(pₙ)</th><th>‖∇f(pₙ)‖</th><th>αₙ used</th></tr>'+rows.join('')}
@@ -147,5 +154,6 @@ $('bc').onclick=()=>{runs=[];run=null;newRun();draw()};
 $('main').onclick=e=>{const b=e.target.getBoundingClientRect(),x=fn.r[0]+(e.clientX-b.left)/b.width*(fn.r[1]-fn.r[0]),y=fn.r[3]-(e.clientY-b.top)/b.height*(fn.r[3]-fn.r[2]);
  $('x0').value=+x.toFixed(3);$('y0').value=+y.toFixed(3);newRun();draw()};
 addEventListener('resize',layout);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',layout);
+document.querySelectorAll('header p,.note').forEach(e=>e.innerHTML=nb(e.innerHTML));
 setFn(0);$('fn').value=0;
 </script></body></html>
