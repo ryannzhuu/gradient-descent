@@ -42,7 +42,7 @@ th{color:var(--mute);font-weight:500}
 .sw{width:12px;height:12px;border-radius:50%;flex:none;transform:translateY(1px)}
 </style></head><body>
 <header><h1>Gradient descent lab</h1>
-<p>Click the contour plot to choose a starting point. Compare fixed steps with backtracking (accept when f(p − αg) ≤ f(p) − ¼α‖g‖², halving α from 1). Earlier runs stay visible.</p></header>
+<p>This app runs gradient descent, pₙ₊₁ = pₙ − αₙ∇f(pₙ), on seven test functions and draws each path over the level curves of f. <b>To start:</b> pick a function, click the contour plot to choose a starting point, choose backtracking or a fixed step α, and press Run (or Step for one iteration). Earlier runs stay visible, so change one setting at a time and compare. <b>Look for:</b> the largest fixed α that still converges, iterations versus function evaluations, which minimum each start reaches, and runs that stop at a saddle or local minimum where the gradient is small. Backtracking starts each step at α = 1 and halves α until f(p − αg) ≤ f(p) − ¼α‖g‖².</p></header>
 <div class="app">
 <div class="side">
  <div class="box">
