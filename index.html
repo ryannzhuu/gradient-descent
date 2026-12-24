@@ -41,6 +41,13 @@ td,th{padding:.2rem .53rem;text-align:right;border-bottom:1px solid var(--line);
 th{color:var(--mute);font-weight:500}
 .run{display:flex;gap:.53rem;align-items:baseline;font-size:.87rem;margin:.2rem 0}
 .sw{width:.8rem;height:.8rem;border-radius:50%;flex:none;transform:translateY(.07rem)}
+.range-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.range-grid label{margin-top:0}
+.range-controls{margin-bottom:.8rem}
+.range-controls .btns{margin-top:.4rem}
+#range-error{color:var(--bad);font-size:.87rem;margin:.25rem 0 0}
+#range-error:empty{display:none}
+@media(max-width:420px){.range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <header><h1>Gradient descent lab</h1>
 <p>This app runs gradient descent, pₙ₊₁ = pₙ − αₙ∇f(pₙ), on seven test functions and draws each path over the level curves of f. <b>To start:</b> pick a function, click the contour plot to choose a starting point, choose backtracking or a fixed step α, and press Run (or Step for one iteration). Earlier runs stay visible, so change one setting at a time and compare. <b>Look for:</b> the largest fixed α that still converges, iterations versus function evaluations, which minimum each start reaches, and runs that stop at a saddle or local minimum where the gradient is small. Backtracking starts each step at α = 1 and halves α until f(p − αg) ≤ f(p) − ¼α‖g‖².</p></header>
@@ -64,7 +71,19 @@ th{color:var(--mute);font-weight:500}
 </div>
 <div>
  <div class="top">
-  <div class="box"><div id="cw"><canvas id="main"></canvas></div>
+  <div class="box">
+    <h2>Contour plot</h2>
+    <form id="range-form" class="range-controls">
+      <div class="range-grid">
+        <div><label for="xmin">x min</label><input id="xmin" type="number" step="any" required></div>
+        <div><label for="xmax">x max</label><input id="xmax" type="number" step="any" required></div>
+        <div><label for="ymin">y min</label><input id="ymin" type="number" step="any" required></div>
+        <div><label for="ymax">y max</label><input id="ymax" type="number" step="any" required></div>
+      </div>
+      <div class="btns"><button type="submit">Apply range</button><button type="button" id="range-reset">Reset range</button></div>
+      <p id="range-error" role="status" aria-live="polite"></p>
+    </form>
+    <div id="cw"><canvas id="main"></canvas></div>
    <p class="note">Equal axis scale. Diamonds: minima. Cross: saddle. Open circle: start. Square: last point.</p></div>
   <div class="rcol">
    <div class="box"><h2>Last iterations of the current run (check these by hand)</h2><div class="wrap"><table id="tb"></table></div></div>
@@ -83,6 +102,7 @@ const FN=[
 {n:'5. Flat minimum: x⁴+y⁴',f:(x,y)=>x**4+y**4,g:(x,y)=>[4*x**3,4*y**3],r:[-1.5,1.5,-1.5,1.5],s:[1,1],a:.05,m:[[0,0,'m']],note:'The gradient shrinks like ‖p‖³ near 0, so convergence slows down. Compare the iterations needed with the quadratic cases.'},
 {n:'6. Rastrigin',f:(x,y)=>20+x*x+y*y-10*C(2*PI*x)-10*C(2*PI*y),g:(x,y)=>[2*x+20*PI*S(2*PI*x),2*y+20*PI*S(2*PI*y)],r:[-2,2,-2,2],s:[1.2,.8],a:.004,m:[[0,0,'m']],note:'Many local minima near the integer points. Nearby starts can end in different ones; only (0, 0) is global.'},
 {n:'7. Saddle: x²−y²',f:(x,y)=>x*x-y*y,g:(x,y)=>[2*x,-2*y],r:[-2,2,-2,2],s:[1,.5],a:.05,m:[[0,0,'s']],note:'Unbounded below. From y₀ ≠ 0 the iterates leave along y; from y₀ = 0 they converge to the saddle. Runs stop at the iteration limit or on divergence.'}];
+const DEFAULT_RANGES=FN.map(f=>f.r.slice());
 const COL=['#0b7a75','#b4234b','#4c5fd5','#c58a00','#2f855a','#8a3ffc'];
 const $=id=>document.getElementById(id);
 const nb=t=>t.replace(/ ([=<>≤≥≈+−×\/]) /g,'\u00A0$1\u00A0');
@@ -93,7 +113,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const fmt=v=>!isFinite(v)?String(v):(Math.abs(v)<1e-3&&v!==0||Math.abs(v)>=1e4)?v.toExponential(3):v.toFixed(4);
 const alpha=()=>+$('al').value;
 $('fn').innerHTML=FN.map((f,i)=>`<option value="${i}">${f.n}</option>`).join('');
-function setFn(i){fi=i;fn=FN[i];$('fn').value=i;$('x0').value=fn.s[0];$('y0').value=fn.s[1];$('al').value=fn.a;$('note').textContent=nb(fn.note);runs=[];run=null;playing=false;$('br').textContent='Run';newRun();layout()}
+function setFn(i){fi=i;fn=FN[i];fn.r=DEFAULT_RANGES[i].slice();syncRange();$('fn').value=i;$('x0').value=fn.s[0];$('y0').value=fn.s[1];$('al').value=fn.a;$('note').textContent=nb(fn.note);runs=[];run=null;playing=false;$('br').textContent='Run';newRun();layout()}
 function newRun(){playing=false;$('br').textContent='Run';if(run&&run.it===0)runs=runs.filter(r=>r!==run);
  const p=[+$('x0').value,+$('y0').value],g=fn.g(...p),mode=document.querySelector('input[name=mode]:checked').value,a=alpha();
  run={c:COL[count++%COL.length],mode,alpha:a,p,pts:[p],fs:[fn.f(...p)],al:[],gs:[Math.hypot(...g)],g,gn:Math.hypot(...g),ev:1,it:0,done:false,msg:'Ready.'};runs.push(run);check(run);ui()}
@@ -155,5 +175,32 @@ $('main').onclick=e=>{const b=e.target.getBoundingClientRect(),x=fn.r[0]+(e.clie
  $('x0').value=+x.toFixed(3);$('y0').value=+y.toFixed(3);newRun();draw()};
 addEventListener('resize',layout);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',layout);
 document.querySelectorAll('header p,.note').forEach(e=>e.innerHTML=nb(e.innerHTML));
+const rangeIds=['xmin','xmax','ymin','ymax'];
+function syncRange(){
+  rangeIds.forEach((id,i)=>$(id).value=fn.r[i]);
+  $('range-error').textContent='';
+}
+$('range-form').onsubmit=e=>{
+  e.preventDefault();
+  const bounds=rangeIds.map(id=>$(id).valueAsNumber);
+  const [xmin,xmax,ymin,ymax]=bounds;
+  const dx=xmax-xmin,dy=ymax-ymin;
+  if(!bounds.every(Number.isFinite)||!Number.isFinite(dx)||!Number.isFinite(dy)||dx<=0||dy<=0){
+    $('range-error').textContent='Enter finite limits with min less than max for each axis.';
+    return;
+  }
+  if(dx/dy>100||dy/dx>100){
+    $('range-error').textContent='Choose x and y ranges with a width-to-height ratio between 1:100 and 100:1.';
+    return;
+  }
+  fn.r=bounds;
+  syncRange();
+  layout();
+};
+$('range-reset').onclick=()=>{
+  fn.r=DEFAULT_RANGES[fi].slice();
+  syncRange();
+  layout();
+};
 setFn(0);$('fn').value=0;
 </script></body></html>
